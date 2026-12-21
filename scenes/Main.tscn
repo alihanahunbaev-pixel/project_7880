@@ -1,0 +1,381 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/HUD.gd" id="2_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar"]
+bg_color = Color(0.11, 0.15, 0.2, 0.94)
+border_width_bottom = 2
+border_color = Color(0.32, 0.44, 0.56, 0.85)
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottom"]
+bg_color = Color(0.11, 0.15, 0.2, 0.94)
+border_width_top = 2
+border_color = Color(0.32, 0.44, 0.56, 0.85)
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.13, 0.17, 0.23, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.62, 0.78, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 36.0
+content_margin_top = 28.0
+content_margin_right = 36.0
+content_margin_bottom = 28.0
+
+[node name="Main" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_main")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="BackgroundRect" type="ColorRect" parent="BackgroundLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.113725, 0.152941, 0.2, 1)
+
+[node name="BoardRoot" type="Node2D" parent="."]
+process_mode = 1
+position = Vector2(256, 176)
+
+[node name="BoardDrawer" type="Node2D" parent="BoardRoot"]
+
+[node name="Buildings" type="Node2D" parent="BoardRoot"]
+
+[node name="Units" type="Node2D" parent="BoardRoot"]
+
+[node name="Projectiles" type="Node2D" parent="BoardRoot"]
+
+[node name="Effects" type="Node2D" parent="BoardRoot"]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+process_mode = 3
+script = ExtResource("2_hud")
+
+[node name="Root" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="PanelContainer" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 58.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bar")
+
+[node name="HBox" type="HBoxContainer" parent="HUD/Root/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="GoldLabel" type="Label" parent="HUD/Root/TopBar/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.788235, 0.364706, 1)
+theme_override_font_sizes/font_size = 20
+text = "Золото: 160"
+
+[node name="DiffLabel" type="Label" parent="HUD/Root/TopBar/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.85, 0.96, 0.9)
+theme_override_font_sizes/font_size = 16
+text = "Средний"
+
+[node name="WaveLabel" type="Label" parent="HUD/Root/TopBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.94, 0.98, 1)
+theme_override_font_sizes/font_size = 20
+text = "Волна: 1"
+horizontal_alignment = 1
+
+[node name="PlayerHpLabel" type="Label" parent="HUD/Root/TopBar/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.75, 1, 1)
+theme_override_font_sizes/font_size = 19
+text = "База: 300/300"
+
+[node name="EnemyHpLabel" type="Label" parent="HUD/Root/TopBar/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.42, 0.42, 1)
+theme_override_font_sizes/font_size = 19
+text = "Цитадель: 500/500"
+
+[node name="SpeedButton" type="Button" parent="HUD/Root/TopBar/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "1x [F]"
+
+[node name="PauseButton" type="Button" parent="HUD/Root/TopBar/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Пауза [Space]"
+
+[node name="BottomBar" type="PanelContainer" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -66.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bottom")
+
+[node name="HBox" type="HBoxContainer" parent="HUD/Root/BottomBar"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="FarmButton" type="Button" parent="HUD/Root/BottomBar/HBox"]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "[1] Ферма (50)"
+
+[node name="TowerButton" type="Button" parent="HUD/Root/BottomBar/HBox"]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "[2] Башня (75)"
+
+[node name="BarracksButton" type="Button" parent="HUD/Root/BottomBar/HBox"]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "[3] Барак (90)"
+
+[node name="DemolishButton" type="Button" parent="HUD/Root/BottomBar/HBox"]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "[4] Снос (+15)"
+
+[node name="MenuOverlay" type="ColorRect" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.09, 0.14, 0.84)
+
+[node name="Center" type="CenterContainer" parent="HUD/Root/MenuOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="HUD/Root/MenuOverlay/Center"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Root/MenuOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="HUD/Root/MenuOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.788235, 0.364706, 1)
+theme_override_font_sizes/font_size = 38
+text = "Железный прилив"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="HUD/Root/MenuOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.9, 0.96, 1)
+theme_override_font_sizes/font_size = 17
+text = "Защищай базу слева и разрушь цитадель врага справа.
+Строй здания (клик по существующему улучшает его до Lv. 3)."
+horizontal_alignment = 1
+
+[node name="DiffHeading" type="Label" parent="HUD/Root/MenuOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.86, 0.96, 1)
+theme_override_font_sizes/font_size = 17
+text = "Выбери сложность:"
+horizontal_alignment = 1
+
+[node name="DiffRow" type="HBoxContainer" parent="HUD/Root/MenuOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="EasyButton" type="Button" parent="HUD/Root/MenuOverlay/Center/Panel/VBox/DiffRow"]
+custom_minimum_size = Vector2(130, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Лёгкий"
+
+[node name="MediumButton" type="Button" parent="HUD/Root/MenuOverlay/Center/Panel/VBox/DiffRow"]
+custom_minimum_size = Vector2(130, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Средний"
+
+[node name="HardButton" type="Button" parent="HUD/Root/MenuOverlay/Center/Panel/VBox/DiffRow"]
+custom_minimum_size = Vector2(130, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Сложный"
+
+[node name="DiffInfoLabel" type="Label" parent="HUD/Root/MenuOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.65, 1)
+theme_override_font_sizes/font_size = 15
+text = "Золото: 160 · База: 300 HP · Цитадель: 500 HP · Враги: 1.0x"
+horizontal_alignment = 1
+
+[node name="ControlsLabel" type="Label" parent="HUD/Root/MenuOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.78, 0.88, 0.9)
+theme_override_font_sizes/font_size = 15
+text = "Клавиши: 1–4 — выбор здания  ·  F — 2x скорость  ·  Space — пауза"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="HUD/Root/MenuOverlay/Center/Panel/VBox"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "Играть"
+
+[node name="PauseOverlay" type="ColorRect" parent="HUD/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.08, 0.12, 0.62)
+
+[node name="Center" type="CenterContainer" parent="HUD/Root/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="HUD/Root/PauseOverlay/Center"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Root/PauseOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="PauseTitle" type="Label" parent="HUD/Root/PauseOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Пауза"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="HUD/Root/PauseOverlay/Center/Panel/VBox"]
+custom_minimum_size = Vector2(210, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "Продолжить"
+
+[node name="PauseRestartButton" type="Button" parent="HUD/Root/PauseOverlay/Center/Panel/VBox"]
+custom_minimum_size = Vector2(210, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "Начать заново"
+
+[node name="PauseMenuButton" type="Button" parent="HUD/Root/PauseOverlay/Center/Panel/VBox"]
+custom_minimum_size = Vector2(210, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "В меню"
+
+[node name="EndOverlay" type="ColorRect" parent="HUD/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.08, 0.12, 0.7)
+
+[node name="Center" type="CenterContainer" parent="HUD/Root/EndOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="HUD/Root/EndOverlay/Center"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Root/EndOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="HUD/Root/EndOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Победа!"
+horizontal_alignment = 1
+
+[node name="DetailsLabel" type="Label" parent="HUD/Root/EndOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.92, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "Цитадель врага разрушена."
+horizontal_alignment = 1
+
+[node name="EndButtons" type="HBoxContainer" parent="HUD/Root/EndOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="HUD/Root/EndOverlay/Center/Panel/VBox/EndButtons"]
+custom_minimum_size = Vector2(165, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Сыграть ещё"
+
+[node name="EndMenuButton" type="Button" parent="HUD/Root/EndOverlay/Center/Panel/VBox/EndButtons"]
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "В меню"
